@@ -1524,4 +1524,63 @@ header.nav.glass:before{content:""!important;display:block!important;position:ab
  -webkit-backdrop-filter:blur(7px) saturate(130%)!important;backdrop-filter:blur(7px) saturate(130%)!important;
  box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 12px 38px rgba(0,0,0,.22)}
 </style>
+
+<style id="rb-glass-v3">
+/* Carrossel Processo: sem padding morto, altura = pin + distancia exata (iPhone) */
+#process{padding:0!important;margin:0!important;max-width:none!important}
+.process-pin{height:100vh;height:100svh}
+/* Vidro maximo: quase so contorno e texto, blur leve mantido */
+.glass,.optical-glass,.cap-grid article,.steps article,.partner,.project,.project-card,article.reveal,[data-rb-role],.nav,html[data-view=work] .nav.glass{
+ background:linear-gradient(145deg,rgba(255,246,228,.022),rgba(255,255,255,.006) 45%,rgba(16,14,12,.018))!important;
+ -webkit-backdrop-filter:blur(7px) saturate(130%)!important;
+ backdrop-filter:blur(7px) saturate(130%)!important;
+ border-color:rgba(255,240,210,.30)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.14),0 10px 32px rgba(0,0,0,.12)!important;
+ text-shadow:0 1px 12px rgba(0,0,0,.45);
+}
+button,.button,.button.primary,.primary,.language,.nav-contact,.mobile-contact,[data-rb-role=button],[data-rb-role=primary]{
+ background:linear-gradient(145deg,rgba(255,242,220,.045),rgba(255,255,255,.012) 50%,rgba(16,14,12,.03))!important;
+ -webkit-backdrop-filter:blur(7px) saturate(135%)!important;
+ backdrop-filter:blur(7px) saturate(135%)!important;
+ border:1px solid rgba(255,240,210,.38)!important;color:#f7eeda!important;
+ text-shadow:0 1px 10px rgba(0,0,0,.5);
+}
+button:hover,.button:hover{background:linear-gradient(145deg,rgba(255,242,220,.09),rgba(255,255,255,.025) 50%,rgba(16,14,12,.05))!important}
+#lang .lang-puck{background:rgba(233,216,190,.10)!important}
+header.nav.glass:before{
+ background:linear-gradient(145deg,rgba(255,246,228,.03),rgba(255,255,255,.008) 45%,rgba(16,14,12,.04))!important;
+ border-color:rgba(255,240,210,.30)!important;
+ -webkit-backdrop-filter:blur(8px) saturate(135%)!important;backdrop-filter:blur(8px) saturate(135%)!important;
+}
+#partnership{
+ background:linear-gradient(160deg,rgba(38,33,26,.09),rgba(20,18,15,.06) 55%,rgba(14,13,11,.08))!important;
+ -webkit-backdrop-filter:blur(8px) saturate(130%)!important;
+ backdrop-filter:blur(8px) saturate(130%)!important;
+}
+</style>
+<script id="rb-carousel-fix">
+(function(){
+ var sec=document.getElementById('process');if(!sec)return;
+ var pin=sec.querySelector('.process-pin'),track=sec.querySelector('.steps'),fill=sec.querySelector('.process-progress i');
+ if(!pin||!track)return;
+ var lastW=innerWidth;
+ function layout(){
+   var dist=Math.max(0,track.offsetWidth-document.documentElement.clientWidth);
+   sec.style.height=(pin.offsetHeight+dist)+'px';
+   sec.dataset.dist=dist;lastW=innerWidth;update();
+ }
+ function update(){
+   var dist=+sec.dataset.dist||0,r=sec.getBoundingClientRect();
+   var p=dist?Math.min(1,Math.max(0,-r.top/dist)):0;
+   track.style.transform='translate3d('+(-p*dist)+'px,0,0)';
+   if(fill)fill.style.transform='scaleX('+p+')';
+ }
+ addEventListener('scroll',function(){requestAnimationFrame(update)},{passive:true});
+ /* Toolbar do Safari muda a altura, nao a largura: so recalcula se a largura mudar */
+ addEventListener('resize',function(){if(innerWidth!==lastW)layout();});
+ addEventListener('orientationchange',function(){setTimeout(layout,300);});
+ layout();setTimeout(layout,600);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+})();
+</script>
 </body></html>
